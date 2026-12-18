@@ -7,12 +7,11 @@ export class AdminInitService {
 
   async initializeAdmin() {
     const username = 'admin';
-    const password = '12345';
+    const password = process.env.ADMIN_PASSWORD || '12345'; // local dev only — set ADMIN_PASSWORD in .env
 
     const adminExists = await this.adminService.checkCredentials(username, password);
     if (!adminExists) {
       await this.adminService.saveAdmin(username, password);
-      // console.log('Admin user created: username=admin, password=12345');
     } else {
       console.log('Admin user already exists.');
     }

@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { VillagecityController } from './villagecity.controller';
+import { VillageCityController } from './villagecity.controller';
 
-describe('VillagecityController', () => {
-  let controller: VillagecityController;
+describe('VillageCityController', () => {
+  let controller: VillageCityController;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [VillagecityController],
+      controllers: [VillageCityController],
     }).compile();
 
-    controller = module.get<VillagecityController>(VillagecityController);
+    controller = module.get<VillageCityController>(VillageCityController);
   });
 
   it('should be defined', () => {

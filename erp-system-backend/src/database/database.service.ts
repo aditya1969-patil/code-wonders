@@ -9,7 +9,7 @@ export class DatabaseService implements OnModuleDestroy, OnApplicationShutdown {
             user: process.env.DB_USER || 'postgres',
             host: process.env.DB_HOST || 'localhost',
             database: 'postgres', // Default PostgreSQL database
-            password: process.env.DB_PASSWORD || 'sanvik',
+            password: process.env.DB_PASSWORD || '',
             port: Number(process.env.DB_PORT) || 5432,
         });
     }
@@ -32,7 +32,7 @@ export class DatabaseService implements OnModuleDestroy, OnApplicationShutdown {
                 user: process.env.DB_USER || 'postgres',
                 host: process.env.DB_HOST || 'localhost',
                 database: dbName,
-                password: process.env.DB_PASSWORD || 'sanvik',
+                password: process.env.DB_PASSWORD || '',
                 port: Number(process.env.DB_PORT) || 5432,
             });
             console.log(`Connected to the database "${dbName}".`);
@@ -52,59 +52,3 @@ export class DatabaseService implements OnModuleDestroy, OnApplicationShutdown {
         await this.closeConnection();
     }
 }
-
-// import { Injectable, OnModuleDestroy, OnApplicationShutdown } from '@nestjs/common';
-// import { createPool, Pool } from 'mysql2/promise';
-
-// @Injectable()
-// export class DatabaseService implements OnModuleDestroy, OnApplicationShutdown {
-//   private pool: Pool;
-
-//   constructor() {
-//     this.pool = createPool({
-//       host: 'localhost', // Your MySQL host
-//       user: 'root', // Your MySQL username
-//       password: '<password-redacted>', // Your MySQL password
-//       connectionLimit: 10, // Limit the number of connections in the pool
-//     });
-
-//     this.createDatabaseIfNotExists();
-//   }
-
-//   async createDatabaseIfNotExists() {
-//     const dbName = 'codewonders_erp_system';
-
-//     try {
-//       const connection = await this.pool.getConnection();
-//       await connection.query(`CREATE DATABASE IF NOT EXISTS ${dbName}`);
-//       console.log(`Database "${dbName}" is ready.`);
-//       connection.release(); // Release the connection back to the pool
-
-//       // Update pool to use the new database
-//       this.pool = createPool({
-//         host: 'localhost',
-//         user: 'root',
-//         password: '<password-redacted>',
-//         database: dbName,
-//         connectionLimit: 10,
-//       });
-
-//       console.log(`Connected to the database "${dbName}".`);
-//     } catch (error) {
-//       console.error('Error creating or connecting to the database:', error);
-//     }
-//   }
-
-//   async closeConnection() {
-//     await this.pool.end();
-//     console.log('Database connection pool closed.');
-//   }
-
-//   async onModuleDestroy() {
-//     await this.closeConnection();
-//   }
-
-//   async onApplicationShutdown() {
-//     await this.closeConnection();
-//   }
-// }

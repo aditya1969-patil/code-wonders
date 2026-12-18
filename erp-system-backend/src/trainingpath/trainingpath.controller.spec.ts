@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { TrainingpathController } from './trainingpath.controller';
+import { TrainingPathController } from './trainingpath.controller';
 
-describe('TrainingpathController', () => {
-  let controller: TrainingpathController;
+describe('TrainingPathController', () => {
+  let controller: TrainingPathController;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [TrainingpathController],
+      controllers: [TrainingPathController],
     }).compile();
 
-    controller = module.get<TrainingpathController>(TrainingpathController);
+    controller = module.get<TrainingPathController>(TrainingPathController);
   });
 
   it('should be defined', () => {
