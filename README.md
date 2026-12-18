@@ -32,13 +32,10 @@ npm install
 npm start
 ```
 
-## Known issues (to be fixed)
+## Notes
 
-- **Frontend `axios` is missing from `package.json`** — it is imported in several
-  files but not listed as a dependency, so a fresh install will fail to build.
-  Fix: `npm install axios` inside `my-data-table-app/`.
-- **API URLs are hardcoded to `http://localhost:3000`** throughout the frontend.
-  They need an env-based base URL (e.g. `REACT_APP_API_URL`) before deploying.
-- **Default admin password must be changed** — `admin-init` seeds a default admin
-  account with a weak password. Change it before any deployment.
-- `mysql2` is installed but unused — only `pg` (PostgreSQL) is used.
+- **Local-only project** — this ERP was built for local use and is not hosted.
+  Frontend API URLs point to `http://localhost:3000` on purpose.
+- **Default admin:** seeded on first backend start as `admin`. Set
+  `ADMIN_PASSWORD` in `erp-system-backend/.env` to choose the password;
+  without it the local-dev fallback is used. Change it before any real use.
